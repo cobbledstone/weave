@@ -2,9 +2,12 @@ import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { subDays, isWithinInterval, parseISO, format } from 'date-fns';
 import { LineChart, Line, ResponsiveContainer, YAxis, XAxis, Tooltip, CartesianGrid } from 'recharts';
-import like from "/public/images/like.png";
-import comment from "/public/images/comment.png";
-import share from "/public/images/share.png";
+import PostSentimentAnalysis from './PostSentimentAnalysis';
+
+// Public assets are referenced directly without /public/ prefix
+const like = "/images/like.png";
+const comment = "/images/comment.png";
+const share = "/images/share.png";
 
 import './PostManager.css';
 
@@ -425,6 +428,9 @@ const PostDetail = ({ post, avgs, onClose }) => {
                 </LineChart>
              </ResponsiveContainer>
           </div>
+
+          {/* Sentiment Analysis Section */}
+          <PostSentimentAnalysis postId={post.content_id} />
         </div>
       </motion.div>
     </div>
